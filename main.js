@@ -24,10 +24,49 @@
   const rich = text => text.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g,(_,label,url)=>link(url,label));
   const brand = () => `<a class="brand" href="#top">${p.name[0]}</a>`;
-  const media = name => {
-    const label=tr('Enlarge illustration','放大示意图');
-    return `<button class="screen" data-image="${name}" title="${label}" aria-label="${label} · ${name}"><img src="assets/${name}.webp" loading="lazy" alt=""></button>`;
+  const media = ({slug,title}) => {
+    const label=tr('View animation','查看动图')+' · '+title.split(':')[0];
+    return `<button class="screen" data-image="${slug}" title="${label}" aria-label="${label}" aria-haspopup="dialog">
+      <video muted loop playsinline preload="none" poster="assets/papers/${slug}.webp" data-src="assets/papers/${slug}.mp4" aria-hidden="true"></video>
+    </button>`;
   };
+  // Only fetch movies for visible cards. The original GIFs load on request.
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let autoplay=!reduced.matches && !navigator.connection?.saveData;
+  const visible=new Set();
+  function syncPreview(video){
+    if(!autoplay || !visible.has(video) || viewer.open || document.hidden){
+      video.pause();
+      return;
+    }
+    if(!video.hasAttribute('src'))video.src=video.dataset.src;
+    video.muted=true;
+    video.play().catch(()=>{}); // The poster stays visible when autoplay is blocked.
+  }
+  const observer=new IntersectionObserver(entries=>{
+    for(const {target,intersectionRatio} of entries){
+      if(!target.isConnected)continue;
+      if(intersectionRatio>=.1)visible.add(target);
+      else visible.delete(target);
+      syncPreview(target);
+    }
+  },{threshold:.1});
+  const syncPreviews=()=>visible.forEach(syncPreview);
+  const playbackLabel=()=>autoplay?tr('Pause animations','暂停动图'):tr('Play animations','播放动图');
+  function setAutoplay(enabled){
+    autoplay=enabled;
+    const button=document.querySelector('#playback');
+    button.textContent=playbackLabel();
+    button.classList.toggle('paused',!autoplay);
+    syncPreviews();
+  }
+  reduced.addEventListener('change',()=>setAutoplay(!reduced.matches && !navigator.connection?.saveData));
+  document.addEventListener('visibilitychange',syncPreviews);
+  viewer.addEventListener('close',()=>{
+    detail.querySelector('video')?.pause();
+    detail.replaceChildren();
+    syncPreviews();
+  });
   const tag = (s,style="") => `<span class="tag ${style}">${s}</span>`;
   const mail = "mailto:"+p.email;
   const wechatLink = (withIcon=false) => p.wechat
@@ -101,7 +140,7 @@
       slug==="proxidex"?`<button class="chip" data-cite="${slug}">${icon('copy')}BibTeX</button>`:""
     ].join('');
     return `<article id="${slug}" class="paper ${lead?'first':''} ${status==='accepted'?'accepted':''}">
-      ${media(slug)}
+      ${media(item)}
       <div class="paper-info">
         <div class="tags">${venueTag}${tag(t(statuses[status]),status==='accepted'?'key':'')}${lead?tag(tr("Co-first","共同一作"),"key"):""}${projectLead?tag(tr("Project lead","项目负责人"),"key"):""}</div>
         <h4 lang="en">${item.paper ? link(item.paper,title) : title}</h4>
@@ -121,7 +160,8 @@
         <h3 id="topic-${i}">${label}</h3>
         <div class="papers">${papers.map(paper).join('')}</div>
       </div>`).join('');
-    return `<small class="legend">${tr('* Equal contribution · † Project lead','* 共同第一作者 · † 项目负责人')}</small>
+    return `<div class="legend"><small>${tr('* Equal contribution · † Project lead','* 共同第一作者 · † 项目负责人')}</small>
+      <button id="playback" class="${autoplay?'':'paused'}" aria-controls="paper-groups">${playbackLabel()}</button></div>
       <div class="filters" role="group" aria-label="${tr("Filter by topic","按研究方向筛选")}">${filters}</div>
       <div id="paper-groups">${rows}</div>`;
   }
@@ -133,11 +173,15 @@
   }
   addEventListener('scroll',activeNav,{passive:true});
   function render(){
+    observer.disconnect();
+    visible.forEach(video=>video.pause());
+    visible.clear();
     document.documentElement.lang=tr('en','zh-CN');
     document.title=tr(englishTitle, p.name[1]+' ('+p.name[0]+') | 中国科学院自动化研究所 · 机器人学习');
     site.innerHTML=header()+hero()+'<main class="wrap">'+[updates,research].map((body,i)=>section(i,body())).join('')+
       `</main><footer><div class="wrap">${brand()}<small>© ${new Date().getFullYear()} ${t(p.name)}</small>
       <div>${link(p.openReview,'OpenReview')}${wechatLink()}${link(mail,tr('Email','邮件'))}${link('#top',tr('Back to top','回到顶部'))}</div></div></footer>`;
+    site.querySelectorAll('.screen video').forEach(video=>observer.observe(video));
     activeNav();
     viewer.querySelector("button").setAttribute("aria-label",tr("Close","关闭"));
   }
@@ -146,10 +190,53 @@
     viewer.setAttribute("aria-label",label || (type==="full"?t(p.name):type==="citation"?"BibTeX":tr("Concept illustration","概念示意图")));
     detail.innerHTML=content;
     viewer.showModal();
+    syncPreviews();
   }
   function menu(open){
     document.querySelector('#toggle').setAttribute('aria-expanded',String(open));
     document.querySelector('#mobile').hidden=!open;
+  }
+  function openAnimation(q){
+    const path='assets/papers/'+q.slug, name=q.title.split(':')[0];
+    const title=lang ? name+' · '+q.cn : q.title;
+    const label=tr('Concept animation','原理示意动画');
+    openDialog('illustration',`<div class="film-head"><small>${label}</small>
+        <a href="${path}.gif" download="${name}.gif">${tr('Download GIF','下载 GIF')}</a></div>
+      <video src="${path}.mp4" poster="${path}.webp" aria-label="${label} · ${name}" muted loop playsinline></video>
+      <div class="film-controls">
+        <button type="button" class="film-toggle"></button>
+        <input type="range" min="0" max="8" step="0.05" value="0" aria-label="${tr('Playback position','播放位置')}">
+        <span class="elapsed">0:00 / 0:08</span>
+        <select aria-label="${tr('Playback speed','播放速度')}">
+          <option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option>
+        </select>
+      </div>
+      <h3>${title}</h3>`,label+' · '+name);
+    const video=detail.querySelector('video'), controls=detail.querySelector('.film-controls');
+    const button=controls.querySelector('button'), seek=controls.querySelector('input');
+    const elapsed=controls.querySelector('.elapsed');
+    const toggle=()=>video.paused?video.play().catch(update):video.pause();
+    const clock=seconds=>Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+    function update(){
+      button.textContent=video.paused?tr('Play','播放'):tr('Pause','暂停');
+      if(!Number.isFinite(video.duration))return;
+      seek.max=video.duration;
+      seek.value=video.currentTime;
+      elapsed.textContent=clock(video.currentTime)+' / '+clock(video.duration);
+    }
+    button.onclick=video.onclick=toggle;
+    seek.oninput=()=>{video.pause();video.currentTime=Number(seek.value)};
+    controls.querySelector('select').onchange=e=>video.playbackRate=Number(e.target.value);
+    for(const event of ['loadedmetadata','pause','play','timeupdate','seeked'])video.addEventListener(event,update);
+    video.addEventListener('error',()=>{
+      const fallback=new Image();
+      fallback.alt=label+' · '+name;
+      fallback.src=path+'.gif';
+      controls.remove();
+      video.replaceWith(fallback);
+    },{once:true});
+    update();
+    video.play().catch(update);
   }
   function citation(slug){
     const q=p.papers.find(paper=>paper.slug===slug);
@@ -197,15 +284,15 @@
       document.querySelector('#language').focus({preventScroll:true});
     }else if(el.id==='portrait'){
       openDialog('full',`<img src="${p.photo}" alt="${t(p.avatarAlt)}">`);
+    }else if(el.id==='playback'){
+      setAutoplay(!autoplay);
     }else if(el.dataset.topic!==undefined){
       selected=Number(el.dataset.topic);
       document.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute("aria-pressed",String(b===el)));
       document.querySelectorAll('[data-group]').forEach(g=>{g.hidden=selected!==-1&&selected!==Number(g.dataset.group)});
     }else if(el.dataset.image){
-      const name=el.dataset.image, q=p.papers.find(v=>v.slug===name);
-      if(!q)return;
-      const title=lang ? q.title.split(':')[0]+' · '+q.cn : q.title;
-      openDialog('illustration',`<img src="assets/${name}.webp" alt="${title}"><div><small>${tr('Concept illustration','概念示意图')}</small><h3>${title}</h3></div>`);
+      const q=p.papers.find(v=>v.slug===el.dataset.image);
+      if(q)openAnimation(q);
     }else if(el.dataset.cite){
       citation(el.dataset.cite);
     }else if(el.id==="copy-bib"){
