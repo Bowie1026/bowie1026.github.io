@@ -1,6 +1,7 @@
 (() => {
   "use strict";
   const p = window.profile, site = document.querySelector('#site');
+  const englishTitle = document.title;
   const viewer = document.querySelector('#viewer'), detail = document.querySelector('#detail');
   let lang=0, selected=-1, expanded=false;
   try { lang = localStorage.getItem('bz-lang')==='zh' ? 1 : 0 } catch {}
@@ -133,7 +134,7 @@
   addEventListener('scroll',activeNav,{passive:true});
   function render(){
     document.documentElement.lang=tr('en','zh-CN');
-    document.title=t(p.name)+' · '+p.label;
+    document.title=tr(englishTitle, p.name[1]+' ('+p.name[0]+') | 中国科学院自动化研究所 · 机器人学习');
     site.innerHTML=header()+hero()+'<main class="wrap">'+[updates,research].map((body,i)=>section(i,body())).join('')+
       `</main><footer><div class="wrap">${brand()}<small>© ${new Date().getFullYear()} ${t(p.name)}</small>
       <div>${link(p.openReview,'OpenReview')}${wechatLink()}${link(mail,tr('Email','邮件'))}${link('#top',tr('Back to top','回到顶部'))}</div></div></footer>`;
