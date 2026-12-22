@@ -4,14 +4,14 @@
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  const pitch = parseFloat(getComputedStyle(canvas).getPropertyValue('--pitch'));
-  const reach = 160;
+  const pitch = parseFloat(getComputedStyle(canvas).getPropertyValue('--pitch')) || 28;
+  const reach = 155, reachSq = reach * reach;
   let dots = [], cursor = null, frame = 0, previous = 0;
 
   function paint(dot) {
-    ctx.globalAlpha = .22 + .32 * dot.weight;
+    ctx.globalAlpha = .19 + .30 * dot.weight;
     ctx.beginPath();
-    ctx.arc(dot.x + dot.dx, dot.y + dot.dy, 1.2 + dot.weight, 0, 2 * Math.PI);
+    ctx.arc(dot.x + dot.dx, dot.y + dot.dy, 1.1 + dot.weight * 1.05, 0, 2 * Math.PI);
     ctx.fill();
   }
 
@@ -25,11 +25,11 @@
       canvas.width = canvas.height = 1;
       return;
     }
-    const scale = Math.min(devicePixelRatio, 2);
+    const scale = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.round(canvas.clientWidth * scale);
     canvas.height = Math.round(canvas.clientHeight * scale);
-    ctx.scale(scale, scale);
-    ctx.fillStyle = 'rgb(' + getComputedStyle(canvas).getPropertyValue('--dot-color') + ')';
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.fillStyle = 'rgb(' + getComputedStyle(canvas).getPropertyValue('--dot-color').trim() + ')';
     for (let y = pitch / 2; y < canvas.clientHeight; y += pitch) {
       for (let x = pitch / 2; x < canvas.clientWidth; x += pitch) {
         const dot = { x, y, dx: 0, dy: 0, weight: 0 };
@@ -45,13 +45,21 @@
     frame = 0;
     let moving = false;
     for (const dot of dots) {
-      const x = cursor ? dot.x - cursor.x : 0;
-      const y = cursor ? dot.y - cursor.y : 0;
-      const distance = cursor ? Math.sqrt(x*x + y*y) : reach;
-      if (distance >= reach && !dot.weight) continue;
+      let x = 0, y = 0, distance = reach;
+      if (cursor) {
+        x = dot.x - cursor.x;
+        y = dot.y - cursor.y;
+        const d2 = x * x + y * y;
+        if (d2 >= reachSq) {
+          if (!dot.weight) continue;
+        } else {
+          distance = Math.sqrt(d2);
+        }
+      } else if (!dot.weight) continue;
+
       const weight = Math.max(0, 1 - distance / reach) ** 2;
-      // Keep each mark inside its own cell so only disturbed cells need repainting.
-      const shift = weight * (pitch / 2 - 3) / Math.max(1, distance);
+      // Keep max shifted radius + AA fringe strictly inside cell to avoid 1px trails on fractional DPR
+      const shift = weight * (pitch / 2 - 3.5) / Math.max(1, distance);
       const dx = x * shift, dy = y * shift;
       if (Math.abs(dx - dot.dx) + Math.abs(dy - dot.dy) + Math.abs(weight - dot.weight) < .012) {
         dot.dx = dx;

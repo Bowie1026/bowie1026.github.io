@@ -5,19 +5,25 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Boyu Zheng (郑博禹) | Robot Learning at CASIA</title>
   <meta name="author" content="Boyu Zheng">
-  <meta name="description" content="Boyu Zheng (郑博禹) studies embodied intelligence and robot learning at the Institute of Automation, Chinese Academy of Sciences (CASIA). Co-first author of ProxiDex.">
+  <meta name="description" content="Boyu Zheng (郑博禹) studies embodied intelligence, data, and robot learning at the Institute of Automation, Chinese Academy of Sciences (CASIA). Co-first author of ProxiDex (CoRL 2026).">
   <link rel="canonical" href="https://bowie1026.github.io/">
   <meta property="og:type" content="profile">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="profile:first_name" content="Boyu">
+  <meta property="profile:last_name" content="Zheng">
   <meta property="og:title" content="Boyu Zheng (郑博禹) | Robot Learning at CASIA">
-  <meta property="og:description" content="Research on embodied intelligence, data and robot learning at the Institute of Automation, Chinese Academy of Sciences.">
+  <meta property="og:description" content="Research on embodied intelligence, data, and robot learning at CASIA. Co-first author of ProxiDex (CoRL 2026).">
   <meta property="og:url" content="https://bowie1026.github.io/">
   <meta property="og:image" content="https://bowie1026.github.io/assets/boyu.webp">
-  <meta property="og:image:alt" content="Boyu Zheng in Ergun, Inner Mongolia">
+  <meta property="og:image:alt" content="Boyu Zheng overlooking a river valley in Ergun, Inner Mongolia">
+  <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "url": "https://bowie1026.github.io/",
+    "inLanguage": ["en", "zh-CN"],
     "mainEntity": {
       "@type": "Person",
       "@id": "https://bowie1026.github.io/#boyu-zheng",
@@ -25,6 +31,8 @@
       "givenName": "Boyu",
       "familyName": "Zheng",
       "alternateName": "郑博禹",
+      "jobTitle": "Master's Student in Computer Science",
+      "email": "mailto:zhengby1026@gmail.com",
       "url": "https://bowie1026.github.io/",
       "image": "https://bowie1026.github.io/assets/boyu.webp",
       "affiliation": {
@@ -33,7 +41,7 @@
         "alternateName": ["CASIA", "中国科学院自动化研究所"],
         "url": "https://ia.cas.cn/"
       },
-      "knowsAbout": ["Embodied intelligence", "Robot learning", "Dexterous manipulation"],
+      "knowsAbout": ["Embodied intelligence", "Robot learning", "Dexterous manipulation", "World-action models"],
       "sameAs": [
         "https://openreview.net/profile?id=~Boyu_Zheng1",
         "https://github.com/Bowie1026"
@@ -44,64 +52,84 @@
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="assets/icon.svg">
   <link rel="preload" as="image" href="assets/boyu.webp">
-  <link rel="stylesheet" href="style.css?v=inline3">
-  <script>try {if(localStorage.getItem("bz-color")==="dark") document.documentElement.dataset.theme="dark"} catch {}</script>
-  <script defer src="profile.js"></script>
-  <script defer src="main.js?v=inline3"></script>
-  <script defer src="dots.js"></script>
+  <link rel="stylesheet" href="style.css?v=20261223">
+  <script>try{const t=localStorage.getItem("bz-color");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.dataset.theme="dark"}catch{}</script>
+  <script defer src="profile.js?v=20261223"></script>
+  <script defer src="main.js?v=20261223"></script>
+  <script defer src="dots.js?v=20261223"></script>
 </head>
 <body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
   <canvas id="dots" aria-hidden="true"></canvas>
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="down" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol><symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14"/><path d="m3 6 9 7 9-7"/></symbol>
-    <symbol id="cap" viewBox="0 0 24 24"><path d="M1 9 12 4 23 9 12 14Z M5 11v6q7 5 14 0v-6M22 9v7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+    <symbol id="cap" viewBox="0 0 24 24"><path d="M1.5 9 12 4.2 22.5 9 12 13.8Z M5.5 11v5.8q6.5 4.4 13 0V11M21.5 9.5v6.5"/></symbol>
     <symbol id="wechat" viewBox="0 0 24 24">
       <path d="M9 16.6a9.7 9.7 0 0 1-2.9-.7l-3.4 1.7 1-3.2A6 6 0 0 1 1.5 10C1.5 6.3 5 3.5 9.4 3.5c4 0 7.2 2.4 7.8 5.5"/>
       <path d="M22.6 14.5c0-3-3-5.5-6.7-5.5s-6.7 2.5-6.7 5.5 3 5.5 6.7 5.5c1 0 1.9-.2 2.8-.5l2.8 1.3-.8-2.6a5 5 0 0 0 1.9-3.7Z"/>
       <path d="M6.5 8.2h.1m5.2 0h.1m1.7 5.2h.1m4.4 0h.1" stroke-width="2.1"/>
     </symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14.2A9.2 9.2 0 0 1 9.8 3.1 9.2 9.2 0 1 0 20.9 14.2Z"/></symbol>
-    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></symbol>
-    <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h5"/></symbol>
-    <symbol id="web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4" ry="9.4"/><path d="M3 12h18"/></symbol>
-    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
-    <symbol id="copy" viewBox="0 0 24 24"><path d="M7 7h13v15H7ZM4 16H2V2h13v2"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m-14 0L19 5"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5v3.5m0 14v3.5M1.5 12H5m14 0h3.5M4.6 4.6 7 7m10 10 2.4 2.4M4.6 19.4 7 17m10-10 2.4-2.4"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M5 2.5h9l5 5v14H5ZM14 2.5v5.5h5M9 13h6m-6 4h4.5"/></symbol>
+    <symbol id="web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4" ry="9.2"/><path d="M3 12h18"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5.3-7.5 11.5-7.5 11.5S4.5 15.3 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m-12 0L18 6"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 2.4 2.8 5.9 6.5.9-4.7 4.5 1.1 6.4L12 17l-5.7 3.1 1.1-6.4-4.7-4.5 6.5-.9Z"/></symbol>
+    <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m0 0-5.5 5.5M12 5l5.5 5.5"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7.5 5.5 19 12 7.5 18.5Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.5 5.5h3.8v13H6.5Zm7.2 0h3.8v13h-3.8Z"/></symbol>
   </svg>
+
   <div id="site">
-    <!-- The interactive version replaces this public profile when main.js loads. -->
-    <header class="mast"><div class="wrap topbar"><a class="brand" href="#top">Boyu Zheng</a></div></header>
+    <!-- Static fallback for crawlers and no-JS environments -->
+    <header class="mast"><div class="wrap topbar"><div class="brand-lockup"><a class="brand" href="#top" lang="en">Boyu Zheng</a></div></div></header>
     <div class="hero"><div class="wrap intro">
       <div class="about">
-        <p class="eyebrow">Embodied intelligence · Data · Robot learning</p>
-        <h1>Boyu Zheng</h1>
-        <p class="chinese" lang="zh-CN">郑博禹</p>
+        <p class="eyebrow">Embodied Intelligence · Data · Robot Learning</p>
+        <div class="name-row">
+          <h1 lang="en">Boyu Zheng</h1>
+          <p class="chinese" lang="zh-CN">郑博禹</p>
+        </div>
         <div class="bio">
-          <p>I’m a master’s student in computer science at the <a href="https://ia.cas.cn/">Institute of Automation, Chinese Academy of Sciences</a> (CASIA). As an undergraduate, I worked closely with <a href="https://gift.sjtu.edu.cn/en/faculty/40840">Prof. Ruigang Yang</a>.</p>
-          <p><span class="vision">My vision is to understand how intelligence emerges from data and to build robots that can operate autonomously in the open world.</span></p>
+          <p>I am a master’s student in computer science at the <a href="https://ia.cas.cn/">Institute of Automation, Chinese Academy of Sciences</a> (CASIA). As an undergraduate, I worked closely with <a href="https://gift.sjtu.edu.cn/en/faculty/40840">Prof. Ruigang Yang</a>.</p>
+          <p class="vision-quote">My vision is to understand how intelligence emerges from data and to build robots that can operate autonomously in the open world.</p>
         </div>
         <div class="actions">
-          <a href="mailto:zhengby1026@gmail.com">Email</a>
-          <a href="https://openreview.net/profile?id=~Boyu_Zheng1" rel="me">OpenReview</a>
-          <a href="assets/wechat.jpg">WeChat</a>
+          <a class="action-btn" href="mailto:zhengby1026@gmail.com">Email</a>
+          <a class="action-btn" href="https://github.com/Bowie1026" rel="me">GitHub</a>
+          <a class="action-btn" href="https://openreview.net/profile?id=~Boyu_Zheng1" rel="me">OpenReview</a>
+          <a class="action-btn" href="assets/wechat.jpg">WeChat</a>
         </div>
       </div>
       <figure>
         <a id="portrait" href="assets/boyu.webp"><img src="assets/boyu.webp" width="2160" height="1620" alt="Boyu Zheng overlooking a river valley in autumn"></a>
-        <figcaption>Ergun, Inner Mongolia</figcaption>
+        <figcaption><span>Ergun, Inner Mongolia</span></figcaption>
       </figure>
     </div></div>
-    <main class="wrap">
+    <main id="main" class="wrap">
       <section id="publications">
-        <h2>Selected publication</h2>
+        <h2>Publications</h2>
         <article id="proxidex" class="bio">
           <h3><a href="https://arxiv.org/abs/2609.16586">ProxiDex: Learning Dynamics-Guided Proximity Policy for Dexterous Manipulation</a></h3>
-          <p>Yushan Bai*, <strong>Boyu Zheng</strong>*, Zhiyang Mao, Hongzheng Sun, Yuchuang Tong, En Li, Zhengtao Zhang</p>
+          <p>Yushan Bai*, <strong>Boyu Zheng*</strong>, Zhiyang Mao, Hongzheng Sun, Yuchuang Tong, En Li, Zhengtao Zhang</p>
           <p>CoRL 2026 · Accepted · * Equal contribution · <a href="https://proxidex.github.io/">Project page</a></p>
         </article>
       </section>
     </main>
   </div>
-  <dialog id="viewer"><form method="dialog"><button class="square" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></form><div id="detail"></div></dialog>
+
+  <dialog id="viewer" tabindex="-1">
+    <form method="dialog"><button class="square close-btn" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button></form>
+    <div id="detail" tabindex="-1"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" popover="manual" hidden></div>
 </body>
 </html>
