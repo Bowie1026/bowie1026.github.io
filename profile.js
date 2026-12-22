@@ -1,0 +1,152 @@
+// 主页资料。双语字段按英文、中文排列。
+// 论文状态可用 accepted / review / submitted，topic 为 topics 中从 0 开始的序号。
+// venue 仅填写已录用论文的会议或期刊。
+window.profile = {
+  "name": [
+    "Boyu Zheng",
+    "郑博禹"
+  ],
+  "label": "CASIA · Robotics",
+  "email": "zhengby1026@gmail.com",
+  "openReview": "https://openreview.net/profile?id=~Boyu_Zheng1",
+  "wechat": "assets/wechat.jpg",
+  "photo": "assets/boyu.webp",
+  "photoLocation": [
+    "Ergun, Inner Mongolia",
+    "内蒙古 · 额尔古纳"
+  ],
+  "avatarAlt": [
+    "Boyu Zheng overlooking a river valley in autumn",
+    "郑博禹在秋日河谷前的照片"
+  ],
+  "bio": [
+    "I’m a master’s student in computer science at the [Institute of Automation, Chinese Academy of Sciences](https://ia.cas.cn/). As an undergraduate, I worked closely with [Prof. Ruigang Yang](https://gift.sjtu.edu.cn/en/faculty/40840).",
+    "我在[中国科学院自动化研究所](https://ia.cas.cn/)攻读计算机科学硕士学位。本科期间，我与 [Ruigang Yang 教授](https://gift.sjtu.edu.cn/faculty/40839)密切合作。"
+  ],
+  "vision": [
+    "My vision is to understand how intelligence emerges from data and to build robots that can operate autonomously in the open world.",
+    "我的愿景是理解智能如何从数据中涌现，并构建能够在开放世界中自主运行的机器人。"
+  ],
+  "news": [
+    [
+      "2026/09",
+      "[ProxiDex](https://arxiv.org/abs/2609.16586) was accepted at **CoRL 2026** and is now available on arXiv.",
+      "[ProxiDex](https://arxiv.org/abs/2609.16586) 预印本上线 arXiv，论文已获 **CoRL 2026** 录用。",
+      [
+        "Acceptance",
+        "论文录用"
+      ]
+    ]
+  ],
+  "topics": [
+    [
+      "Data Generation & Representation",
+      "数据生成与表征"
+    ],
+    [
+      "Data Curation & Evaluation",
+      "数据筛选与评测"
+    ],
+    [
+      "Robot Learning",
+      "机器人学习"
+    ]
+  ],
+  "papers": [
+    {
+      "slug": "proxidex",
+      "topic": 0,
+      "venue": "CoRL 2026",
+      "status": "accepted",
+      "title": "ProxiDex: Learning Dynamics-Guided Proximity Policy for Dexterous Manipulation",
+      "cn": "面向灵巧操作的动力学引导式接近策略学习",
+      "authors": "Yushan Bai*, Boyu Zheng*, Zhiyang Mao, Hongzheng Sun, Yuchuang Tong, En Li, Zhengtao Zhang",
+      "paper": "https://arxiv.org/abs/2609.16586",
+      "project": "https://proxidex.github.io/"
+    },
+    {
+      "slug": "bridgetac",
+      "topic": 0,
+      "status": "review",
+      "title": "BridgeTac: Reconstructive Latent Bridging for Tactile Representations Learning from Scaling Egocentric Data",
+      "cn": "利用重建式潜空间桥接从大规模第一视角数据中学习触觉表征",
+      "authors": "Haoyun Li*, Boyu Zheng*, Songling Liu, Yunhao Ji, Chaojun Ni, Yushan Bai, Xingang Wang, Zheng Zhu"
+    },
+    {
+      "slug": "egodreamer",
+      "topic": 0,
+      "status": "review",
+      "title": "EgoDreamer: Learning Scalable Vision Language Action Policies from Human Demonstrations",
+      "cn": "从人类示范中学习可扩展的视觉语言动作策略",
+      "authors": "Haoyun Li*, Ivan Zhang*, Boyu Zheng*, Songling Liu, Runqi Ouyang, Xiaofeng Wang, Zhiqin Yang, Zhentao Zhang, Boyuan Wang, Chaojun Ni, Wenkang Qin, Xinze Chen, Wei Xue, Yike Guo, Yun Ye, Guan Huang, Zhenbo Song, Xingang Wang, Zheng Zhu"
+    },
+    {
+      "slug": "neuralvitac",
+      "topic": 0,
+      "status": "review",
+      "title": "NeuralViTac: Scalable Visuotactile Simulation through Calibrated Physics Distillation",
+      "cn": "基于校准物理蒸馏的可扩展视触觉仿真",
+      "authors": "Haoran Lu, Songling Liu, Yu Xiao, Mutian Shen, Boyu Zheng, Yiyun Deng, Masayoshi Tomizuka, Ruihai Wu, Wei Zhan"
+    },
+    {
+      "slug": "playwam",
+      "topic": 1,
+      "status": "review",
+      "title": "PlayWAM: Learning Dynamics and Value in World Action Models through Controlled Counterfactual Play",
+      "cn": "通过可控反事实交互学习世界动作模型中的动力学与价值",
+      "authors": "Songling Liu*, Haoran Lu*, Boyu Zheng*, Yu Xiao, Zihao Liu, Ruiqi Huang, Yue Chen, Haoyun Li, Yuchuang Tong, Zhengtao Zhang, Xingang Wang"
+    },
+    {
+      "slug": "robopharos",
+      "topic": 1,
+      "status": "review",
+      "title": "RoboPharos: A Unified Affordance-Guided Infrastructure for Agent-Policy Collaboration",
+      "cn": "以可供性引导智能体与策略协作的统一基础设施",
+      "authors": "Yunhao Ji*, Boyu Zheng*†, Songling Liu*, Yongkang Zhang, Haoyun Li, Yushan Bai, Chaojun Ni, Peiran Lu, Yuchuang Tong, Xingang Wang, Mingcai Zhou, Ruihai Wu, Zhengtao Zhang"
+    },
+    {
+      "slug": "magicdojo",
+      "topic": 1,
+      "status": "review",
+      "title": "MagicDojo: Is Robot Generalization Limited by Data or Learning Methods?",
+      "cn": "限制机器人泛化能力的是数据还是学习方法？",
+      "authors": "Haoran Lu, Songling Liu, Yihao Tao, Yanxin Peng, Yu Xiao, Mutian Shen, Yiqi Lyu, Chensheng Peng, Chaojun Ni, Boyu Zheng, Ruihai Wu, Masayoshi Tomizuka, Wei Zhan"
+    },
+    {
+      "slug": "configrasp",
+      "topic": 1,
+      "status": "review",
+      "title": "ConFiGrasp: From Contact Regions to Grasp-Conditioned Visuomotor Policies for Dexterous Grasping",
+      "cn": "从接触区域学习以抓取为条件的灵巧操作视觉运动策略",
+      "authors": "Hongzheng Sun, Yushan Bai, Fangcheng Jin, Boyu Zheng, Zhengtao Zhang, En Li"
+    },
+    {
+      "slug": "sparseweave",
+      "topic": 2,
+      "status": "review",
+      "title": "SparseWeave: Dual-Timescale, Mixed-Granularity Sparse Attention for Autoregressive World-Action Models in Long-Horizon Control",
+      "cn": "长时程控制中自回归世界动作模型的双时间尺度、混合粒度稀疏注意力",
+      "authors": "Boyu Zheng*, Yushan Bai*, Yunhao Ji, Songling Liu, Haoyun Li, Hongzheng Sun, Fangcheng Jin, Jianwei Li, Yuchuang Tong, Mingcai Zhou, Zhengtao Zhang"
+    },
+    {
+      "slug": "dynaweave",
+      "topic": 2,
+      "status": "review",
+      "title": "DynaWeave: Weaving Perception, Motion, and Interaction for Mobile Deformable Manipulation",
+      "cn": "面向可变形物体移动操作的感知、运动与交互融合",
+      "authors": "Hangting Liu, Haoran Lu, Songling Liu, Yue Zhang, Boyu Zheng, Zeyi Li, Chen Xie, Ruihai Wu"
+    },
+    {
+      "slug": "mage",
+      "topic": 2,
+      "status": "review",
+      "title": "MAGE: Motion-Aware Geometry Embedding for Humanoid Motion Tracking",
+      "cn": "面向人形机器人运动跟踪的运动感知几何嵌入",
+      "authors": "Fangcheng Jin, Yuqi Wang, Boyu Wang, Guodong Yang, Tianbo Yang, Zhiyang Mao, Hongzheng Sun, Boyu Zheng, Zhengtao Zhang, En Li"
+    }
+  ],
+  "fields": [
+    "EMBODIED INTELLIGENCE · DATA · ROBOT LEARNING",
+    "具身智能 · 数据 · 机器人学习"
+  ]
+};
