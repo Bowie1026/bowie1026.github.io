@@ -27,12 +27,13 @@
   const media = ({slug,title}) => {
     const still='assets/papers/'+slug+'.webp'+(slug==='bridgetac'?'?v=2':'');
     const label=title.split(':')[0]+' · '+tr('Concept animation','原理示意动画');
-    return `<img class="screen" alt="${label}" width="512" height="288" decoding="async"
-      src="${still}" data-still="${still}" data-gif="assets/papers/inline/${slug}.gif">`;
+    return `<div class="paper-art" style="background-image:url('${still}')" role="img" aria-label="${label}">
+      <img class="screen" alt="" width="384" height="216" data-gif="assets/papers/inline/${slug}.gif?v=2">
+    </div>`;
   };
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let autoplay=!reduced.matches;
-  // Load each loop once, just before its paper scrolls into view.
+  // Keep the poster behind a fresh GIF so the first frames can paint as they arrive.
   const observer=new IntersectionObserver(entries=>{
     for(const {target,isIntersecting} of entries){
       if(!autoplay || !isIntersecting || !target.isConnected)continue;
@@ -44,12 +45,12 @@
     observer.disconnect();
     for(const image of site.querySelectorAll('img.screen')){
       if(autoplay)observer.observe(image);
-      else image.src=image.dataset.still;
+      else image.removeAttribute('src');
     }
   }
   site.addEventListener('error',({target})=>{
     if(target.matches?.('img.screen') && target.getAttribute('src')===target.dataset.gif){
-      target.src=target.dataset.still;
+      target.removeAttribute('src');
     }
   },true);
   const playbackLabel=()=>autoplay?tr('Pause animations','暂停动图'):tr('Play animations','播放动图');
