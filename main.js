@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const ASSET_V = '20261223';
+  const ASSET_V = '20261223b';
   const p = window.profile, site = document.querySelector('#site');
   const englishTitle = document.title;
   const viewer = document.querySelector('#viewer'), detail = document.querySelector('#detail');
@@ -294,14 +294,9 @@
       item.bib ? `<button type="button" class="chip" data-cite="${slug}" aria-haspopup="dialog">${icon('copy')}BibTeX</button>` : ""
     ].filter(Boolean).join('');
 
-    const phases = item.phases ? t(item.phases) : [];
     const footerSlot = artifactButtons
       ? `<div class="links">${artifactButtons}</div>`
-      : phases.length
-        ? `<button type="button" class="phase-strip" data-cinema="${slug}" aria-haspopup="dialog" title="${tr('Inspect concept animation', '放大查看原理动画')}">
-            ${phases.map(s => `<span>${s}</span>`).join('<span class="sep" aria-hidden="true">→</span>')}${icon('expand')}
-          </button>`
-        : '';
+      : '';
 
     return `<article id="${slug}" class="paper ${lead ? 'first' : ''} ${status === 'accepted' ? 'accepted' : ''}" data-lead="${lead ? '1' : '0'}">
       ${media(item)}

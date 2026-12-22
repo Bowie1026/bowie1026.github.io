@@ -477,20 +477,6 @@ sup{line-height:0;font-size:.72em;margin-left:1px}
 .chip .icon,#show-more .icon{width:14px;height:14px}
 .chip:hover{background:var(--selected);border-color:var(--accent);color:var(--ink)}
 
-/* Quiet mechanism phase strip on cards without external links */
-.phase-strip{
-  display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 6px;
-  width:fit-content;max-width:100%;margin-top:3px;
-  padding:4px 10px 4px 11px;border-radius:8px;
-  font:500 .76rem/1.35 var(--sans);color:var(--muted);
-  background:var(--soft);border:1px solid var(--line);
-  text-align:left;
-}
-.phase-strip .sep{color:var(--edge)}
-.phase-strip .icon{width:12px;height:12px;margin-left:3px;color:var(--accent);opacity:.78}
-.phase-strip:hover{background:var(--tint);border-color:var(--edge);color:var(--ink)}
-.phase-strip:hover .icon{opacity:1}
-
 /* ---------- Footer ---------- */
 footer{margin-top:16px}
 footer .wrap{border-top:1px solid var(--line);flex-wrap:wrap;gap:14px 28px;padding:24px 0 34px}
@@ -701,7 +687,7 @@ html:lang(zh-CN) .paper-group>h3{font-family:var(--serif);font-size:clamp(1.08re
     --line:#d9d2c7;--edge:#bfb5a6;
   }
   .skip-link,.mast,#dots,.hero::before,.zoom-pill,.art-zoom,#playback,.pub-controls,
-  #show-more,#copy-email,.wechat-link,[data-cite],.phase-strip,footer .foot-links,
+  #show-more,#copy-email,.wechat-link,[data-cite],footer .foot-links,
   #toast,dialog{display:none!important}
   body{font-size:10.5pt;line-height:1.5;background:#fff}
   .wrap{width:100%;max-width:none}
