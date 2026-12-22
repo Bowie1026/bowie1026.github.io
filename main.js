@@ -25,33 +25,33 @@
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g,(_,label,url)=>link(url,label));
   const brand = () => `<a class="brand" href="#top">${p.name[0]}</a>`;
   const media = ({slug,title}) => {
-    const label=tr('View animation','查看动图')+' · '+title.split(':')[0];
-    return `<button class="screen" data-image="${slug}" title="${label}" aria-label="${label}" aria-haspopup="dialog">
-      <video muted loop playsinline preload="none" poster="assets/papers/${slug}.webp" data-src="assets/papers/${slug}.mp4" aria-hidden="true"></video>
-    </button>`;
+    const still='assets/papers/'+slug+'.webp'+(slug==='bridgetac'?'?v=2':'');
+    const label=title.split(':')[0]+' · '+tr('Concept animation','原理示意动画');
+    return `<img class="screen" alt="${label}" width="512" height="288" decoding="async"
+      src="${still}" data-still="${still}" data-gif="assets/papers/inline/${slug}.gif">`;
   };
-  // Only fetch movies for visible cards. The original GIFs load on request.
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let autoplay=!reduced.matches && !navigator.connection?.saveData;
-  const visible=new Set();
-  function syncPreview(video){
-    if(!autoplay || !visible.has(video) || viewer.open || document.hidden){
-      video.pause();
-      return;
-    }
-    if(!video.hasAttribute('src'))video.src=video.dataset.src;
-    video.muted=true;
-    video.play().catch(()=>{}); // The poster stays visible when autoplay is blocked.
-  }
+  let autoplay=!reduced.matches;
+  // Load each loop once, just before its paper scrolls into view.
   const observer=new IntersectionObserver(entries=>{
-    for(const {target,intersectionRatio} of entries){
-      if(!target.isConnected)continue;
-      if(intersectionRatio>=.1)visible.add(target);
-      else visible.delete(target);
-      syncPreview(target);
+    for(const {target,isIntersecting} of entries){
+      if(!autoplay || !isIntersecting || !target.isConnected)continue;
+      observer.unobserve(target);
+      target.src=target.dataset.gif;
     }
-  },{threshold:.1});
-  const syncPreviews=()=>visible.forEach(syncPreview);
+  },{rootMargin:'140px 0px'});
+  function syncPreviews(){
+    observer.disconnect();
+    for(const image of site.querySelectorAll('img.screen')){
+      if(autoplay)observer.observe(image);
+      else image.src=image.dataset.still;
+    }
+  }
+  site.addEventListener('error',({target})=>{
+    if(target.matches?.('img.screen') && target.getAttribute('src')===target.dataset.gif){
+      target.src=target.dataset.still;
+    }
+  },true);
   const playbackLabel=()=>autoplay?tr('Pause animations','暂停动图'):tr('Play animations','播放动图');
   function setAutoplay(enabled){
     autoplay=enabled;
@@ -60,13 +60,8 @@
     button.classList.toggle('paused',!autoplay);
     syncPreviews();
   }
-  reduced.addEventListener('change',()=>setAutoplay(!reduced.matches && !navigator.connection?.saveData));
-  document.addEventListener('visibilitychange',syncPreviews);
-  viewer.addEventListener('close',()=>{
-    detail.querySelector('video')?.pause();
-    detail.replaceChildren();
-    syncPreviews();
-  });
+  reduced.addEventListener('change',()=>setAutoplay(!reduced.matches));
+  viewer.addEventListener('close',()=>detail.replaceChildren());
   const tag = (s,style="") => `<span class="tag ${style}">${s}</span>`;
   const mail = "mailto:"+p.email;
   const wechatLink = (withIcon=false) => p.wechat
@@ -173,70 +168,24 @@
   }
   addEventListener('scroll',activeNav,{passive:true});
   function render(){
-    observer.disconnect();
-    visible.forEach(video=>video.pause());
-    visible.clear();
     document.documentElement.lang=tr('en','zh-CN');
     document.title=tr(englishTitle, p.name[1]+' ('+p.name[0]+') | 中国科学院自动化研究所 · 机器人学习');
     site.innerHTML=header()+hero()+'<main class="wrap">'+[updates,research].map((body,i)=>section(i,body())).join('')+
       `</main><footer><div class="wrap">${brand()}<small>© ${new Date().getFullYear()} ${t(p.name)}</small>
       <div>${link(p.openReview,'OpenReview')}${wechatLink()}${link(mail,tr('Email','邮件'))}${link('#top',tr('Back to top','回到顶部'))}</div></div></footer>`;
-    site.querySelectorAll('.screen video').forEach(video=>observer.observe(video));
+    syncPreviews();
     activeNav();
     viewer.querySelector("button").setAttribute("aria-label",tr("Close","关闭"));
   }
   function openDialog(type,content,label){
     viewer.className=type;
-    viewer.setAttribute("aria-label",label || (type==="full"?t(p.name):type==="citation"?"BibTeX":tr("Concept illustration","概念示意图")));
+    viewer.setAttribute("aria-label",label || (type==="full"?t(p.name):"BibTeX"));
     detail.innerHTML=content;
     viewer.showModal();
-    syncPreviews();
   }
   function menu(open){
     document.querySelector('#toggle').setAttribute('aria-expanded',String(open));
     document.querySelector('#mobile').hidden=!open;
-  }
-  function openAnimation(q){
-    const path='assets/papers/'+q.slug, name=q.title.split(':')[0];
-    const title=lang ? name+' · '+q.cn : q.title;
-    const label=tr('Concept animation','原理示意动画');
-    openDialog('illustration',`<div class="film-head"><small>${label}</small>
-        <a href="${path}.gif" download="${name}.gif">${tr('Download GIF','下载 GIF')}</a></div>
-      <video src="${path}.mp4" poster="${path}.webp" aria-label="${label} · ${name}" muted loop playsinline></video>
-      <div class="film-controls">
-        <button type="button" class="film-toggle"></button>
-        <input type="range" min="0" max="8" step="0.05" value="0" aria-label="${tr('Playback position','播放位置')}">
-        <span class="elapsed">0:00 / 0:08</span>
-        <select aria-label="${tr('Playback speed','播放速度')}">
-          <option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option>
-        </select>
-      </div>
-      <h3>${title}</h3>`,label+' · '+name);
-    const video=detail.querySelector('video'), controls=detail.querySelector('.film-controls');
-    const button=controls.querySelector('button'), seek=controls.querySelector('input');
-    const elapsed=controls.querySelector('.elapsed');
-    const toggle=()=>video.paused?video.play().catch(update):video.pause();
-    const clock=seconds=>Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
-    function update(){
-      button.textContent=video.paused?tr('Play','播放'):tr('Pause','暂停');
-      if(!Number.isFinite(video.duration))return;
-      seek.max=video.duration;
-      seek.value=video.currentTime;
-      elapsed.textContent=clock(video.currentTime)+' / '+clock(video.duration);
-    }
-    button.onclick=video.onclick=toggle;
-    seek.oninput=()=>{video.pause();video.currentTime=Number(seek.value)};
-    controls.querySelector('select').onchange=e=>video.playbackRate=Number(e.target.value);
-    for(const event of ['loadedmetadata','pause','play','timeupdate','seeked'])video.addEventListener(event,update);
-    video.addEventListener('error',()=>{
-      const fallback=new Image();
-      fallback.alt=label+' · '+name;
-      fallback.src=path+'.gif';
-      controls.remove();
-      video.replaceWith(fallback);
-    },{once:true});
-    update();
-    video.play().catch(update);
   }
   function citation(slug){
     const q=p.papers.find(paper=>paper.slug===slug);
@@ -290,9 +239,6 @@
       selected=Number(el.dataset.topic);
       document.querySelectorAll('[data-topic]').forEach(b=>b.setAttribute("aria-pressed",String(b===el)));
       document.querySelectorAll('[data-group]').forEach(g=>{g.hidden=selected!==-1&&selected!==Number(g.dataset.group)});
-    }else if(el.dataset.image){
-      const q=p.papers.find(v=>v.slug===el.dataset.image);
-      if(q)openAnimation(q);
     }else if(el.dataset.cite){
       citation(el.dataset.cite);
     }else if(el.id==="copy-bib"){
