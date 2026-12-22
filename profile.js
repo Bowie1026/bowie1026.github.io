@@ -121,18 +121,6 @@ window.profile = {
       ]
     },
     {
-      "slug": "playwam",
-      "topic": 1,
-      "status": "review",
-      "title": "PlayWAM: Learning Dynamics and Value in World Action Models through Controlled Counterfactual Play",
-      "cn": "通过可控反事实交互学习世界动作模型中的动力学与价值",
-      "authors": "Songling Liu*, Haoran Lu*, Boyu Zheng*, Yu Xiao, Zihao Liu, Ruiqi Huang, Yue Chen, Haoyun Li, Yuchuang Tong, Zhengtao Zhang, Xingang Wang",
-      "phases": [
-        ["Start", "Branch", "Value", "Reset"],
-        ["起始状态", "反事实分支", "价值评估", "状态重置"]
-      ]
-    },
-    {
       "slug": "robopharos",
       "topic": 1,
       "status": "review",
@@ -142,6 +130,18 @@ window.profile = {
       "phases": [
         ["Approach", "Check intent", "Retry", "Transfer"],
         ["接近目标", "意图校验", "策略重试", "转移放置"]
+      ]
+    },
+    {
+      "slug": "playwam",
+      "topic": 1,
+      "status": "review",
+      "title": "PlayWAM: Learning Dynamics and Value in World Action Models through Controlled Counterfactual Play",
+      "cn": "通过可控反事实交互学习世界动作模型中的动力学与价值",
+      "authors": "Songling Liu*, Haoran Lu*, Boyu Zheng*, Yu Xiao, Zihao Liu, Ruiqi Huang, Yue Chen, Haoyun Li, Yuchuang Tong, Zhengtao Zhang, Xingang Wang",
+      "phases": [
+        ["Start", "Branch", "Value", "Reset"],
+        ["起始状态", "反事实分支", "价值评估", "状态重置"]
       ]
     },
     {
